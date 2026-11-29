@@ -1,8 +1,10 @@
 # M1XZG Homebrew Tap
 
-Install the stable docktop release with:
+Homebrew requires explicit trust before loading a formula from a third-party
+tap. Trust this formula, then install it:
 
 ```sh
+brew trust --formula m1xzg/tap/docktop
 brew install m1xzg/tap/docktop
 ```
 
