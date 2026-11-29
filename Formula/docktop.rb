@@ -7,12 +7,12 @@ class Docktop < Formula
   sha256 "5e31379b6b44a1e1751a919309d9ce9d399b7e9614a13a07541069bf5f097d99"
   license "0BSD"
 
-  depends_on "go" => :build
-
   livecheck do
     url :stable
     strategy :github_latest
   end
+
+  depends_on "go" => :build
 
   deny_network_access!
 
