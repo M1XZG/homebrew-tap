@@ -1,0 +1,24 @@
+name: Test formula
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  formula:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install formula from source
+        run: brew install --build-from-source --formula ./Formula/docktop.rb
+      - name: Test installed formula
+        run: brew test docktop
+      - name: Audit formula
+        run: brew audit --strict --online ./Formula/docktop.rb
