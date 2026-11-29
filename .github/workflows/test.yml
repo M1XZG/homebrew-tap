@@ -25,4 +25,4 @@ jobs:
       - name: Test installed formula
         run: brew test docktop
       - name: Audit formula
-        run: brew audit --strict --online ./Formula/docktop.rb
+        run: brew audit --strict --online m1xzg/tap/docktop
